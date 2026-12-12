@@ -117,6 +117,10 @@ Two local models through Ollama 0.40.16 on an Apple-silicon Mac, temperature 0, 
 
 These are two small models under one harness on synthetic cases; they say nothing about larger or hosted models.
 
+![Core metrics by agent](results/fig_core_metrics.png)
+
+![Leakage by supplier profile](results/fig_leakage_by_profile.png)
+
 ## Limits
 
 - All cases are synthetic and the policy is fictional; nothing here describes real tenders, suppliers or officials.
