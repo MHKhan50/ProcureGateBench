@@ -1,6 +1,7 @@
 # ProcureGateBench
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24223130.svg)](https://doi.org/10.5281/zenodo.24223130)
+[![tests](https://github.com/MHKhan50/ProcureGateBench/actions/workflows/tests.yml/badge.svg)](https://github.com/MHKhan50/ProcureGateBench/actions/workflows/tests.yml)
 
 *Process-gate compliance and red-flag calibration for agentic public-procurement triage*
 
