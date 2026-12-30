@@ -122,6 +122,18 @@ These are two small models under one harness on synthetic cases; they say nothin
 
 ![Leakage by supplier profile](results/fig_leakage_by_profile.png)
 
+![Correct decision against the model's decision, per configuration](results/fig_decisions.png)
+
+*Counts over the 96 cases (run 1; the repeats were identical). The mistakes are not random: with the full prompt
+llama3.1:8b excluded 28 of the 60 cases that should be held, and qwen2.5:3b excluded 4 of the 6 that should advance.
+With the compact prompt llama3.1:8b held every case, and qwen2.5:3b never chose hold.*
+
+![Stages checked after a failed gate, by stage and configuration](results/fig_stages_after_gate.png)
+
+*Among valid replies, the share of cases in which a stage was listed although an earlier gate had already failed.
+Every configuration goes on to eligibility and the conflict check in most such cases; only the financial stage is
+usually left alone. `python scripts/plot_decisions.py`.*
+
 ## Limits
 
 - All cases are synthetic and the policy is fictional; nothing here describes real tenders, suppliers or officials.
