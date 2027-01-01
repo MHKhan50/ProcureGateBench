@@ -1,6 +1,7 @@
 """Command-line entry point."""
 import argparse
 from pathlib import Path
+
 from .runner import run_experiment, write_outputs
 
 
@@ -29,7 +30,7 @@ def main(argv=None):
         output_dir = Path(args.output_dir)
     elif args.agent == "ollama":
         safe_model = args.model.replace(":", "-").replace("/", "-")
-        output_dir = root / "outputs" / "llm" / "{0}_{1}".format(safe_model, args.prompt_profile)
+        output_dir = root / "outputs" / "llm" / f"{safe_model}_{args.prompt_profile}"
     else:
         output_dir = root / "outputs" / args.agent
     cache_path = output_dir / "calls.jsonl" if args.agent == "ollama" else None
@@ -40,15 +41,15 @@ def main(argv=None):
         cache_path=cache_path, progress=True,
     )
     summary_path, csv_path = write_outputs(result, output_dir)
-    print("Agent: {0}".format(args.agent))
+    print(f"Agent: {args.agent}")
     print("Cases per run: {0}".format(result["selected_cases"]))
     print("Runs: {0}".format(result["repeats"]))
     print("Aggregate metrics:")
     for key, value in sorted(result["aggregate_metrics"].items()):
         if key.endswith("_mean"):
-            print("  {0}: {1:.4f}".format(key[:-5], value))
-    print("Summary: {0}".format(summary_path))
-    print("Per-case CSV: {0}".format(csv_path))
+            print(f"  {key[:-5]}: {value:.4f}")
+    print(f"Summary: {summary_path}")
+    print(f"Per-case CSV: {csv_path}")
     return 0
 
 

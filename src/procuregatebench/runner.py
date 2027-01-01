@@ -60,7 +60,7 @@ class CallCache:
                 if any(row.get(k) != v for k, v in settings.items()):
                     raise ValueError(
                         "{0} holds calls made with different settings ({1}); use another --output-dir"
-                        .format(self.path, ", ".join("{0}={1}".format(k, row.get(k)) for k in settings)))
+                        .format(self.path, ", ".join(f"{k}={row.get(k)}" for k in settings)))
                 self.done[(row["run"], row["case_id"])] = row["prediction"]
 
     def get(self, run, case_id):
@@ -135,8 +135,8 @@ def run_experiment(agent_name, cases_path, labels_path, model="qwen2.5:3b",
                 left = ""
                 if timed:
                     minutes = statistics.mean(timed) * (total_calls - done_calls) / 60.0
-                    left = ", about {0:.0f} min left".format(minutes)
-                print("  {0} {1}: {2}/{3} calls{4}".format(model, prompt_profile, done_calls, total_calls, left),
+                    left = f", about {minutes:.0f} min left"
+                print(f"  {model} {prompt_profile}: {done_calls}/{total_calls} calls{left}",
                       flush=True)
             scored_records.append({"case": item["case"], "label": item["label"], "prediction": prediction})
             all_predictions.append({

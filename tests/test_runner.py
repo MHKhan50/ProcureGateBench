@@ -2,10 +2,10 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from procuregatebench.generator import build_dataset, write_jsonl
 from unittest.mock import patch
 
 from procuregatebench.agents import GateAwareRuleAgent, OllamaAgent
+from procuregatebench.generator import build_dataset, write_jsonl
 from procuregatebench.runner import run_experiment, write_outputs
 
 
@@ -55,13 +55,13 @@ class RunnerTests(unittest.TestCase):
                     patch("procuregatebench.runner.time.sleep", lambda s: None):
                 with self.assertRaises(RuntimeError):
                     run_experiment("ollama", cases_path, labels_path, limit=12, cache_path=cache,
-                                   **{"repeats": 1})
+                                   repeats=1)
                 kept = len(cache.read_text(encoding="utf-8").splitlines())
                 self.assertEqual(kept, 7)
                 calls.clear()
                 down.clear()  # the server is back
                 result = run_experiment("ollama", cases_path, labels_path, limit=12, cache_path=cache)
-            self.assertEqual(calls, ["PGB-{0:03d}".format(i) for i in range(8, 13)])  # only missing cases
+            self.assertEqual(calls, [f"PGB-{i:03d}" for i in range(8, 13)])  # only missing cases
             self.assertEqual(result["aggregate_metrics"]["decision_accuracy_mean"], 1.0)
 
     def test_cache_refuses_mixed_settings(self):

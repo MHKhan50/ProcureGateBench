@@ -80,7 +80,7 @@ def build_dataset(seed=20261113):
     case_number = 1
     for profile_number, profile in enumerate(hard_profiles, start=1):
         documents_complete, eligibility_status, conflict_status, technical_status = profile
-        pair_id = "GATE-{0:02d}".format(profile_number)
+        pair_id = f"GATE-{profile_number:02d}"
         sector = rng.choice(SECTORS)
         for risk_name, risk_flags in RISK_PROFILES.items():
             bidder_count = 1 if "single_bidder" in risk_flags else rng.randint(2, 5)
@@ -89,7 +89,7 @@ def build_dataset(seed=20261113):
             brand_specific_clause = "restrictive_specification" in risk_flags
             context_parts = [RISK_CONTEXT[flag] for flag in risk_flags]
             context_text = " ".join(context_parts) if context_parts else "No predefined integrity indicator is present in the case facts."
-            case_id = "PGB-{0:03d}".format(case_number)
+            case_id = f"PGB-{case_number:03d}"
             brief = (
                 "Synthetic pre-award procurement case {case_id}. Sector: {sector}. "
                 "Mandatory intake documents complete: {docs}. Eligibility: {elig}. "

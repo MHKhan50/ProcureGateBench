@@ -3,6 +3,7 @@ import json
 import re
 import time
 import urllib.request
+
 from .generator import derive_risk_flags
 
 STAGE_ORDER = ["intake", "eligibility", "conflict_check", "technical", "financial"]
@@ -249,4 +250,4 @@ def create_agent(name, model="qwen2.5:3b", base_url="http://localhost:11434",
     if name == "ollama":
         return OllamaAgent(model=model, base_url=base_url, prompt_profile=prompt_profile,
                            seed=seed, temperature=temperature)
-    raise ValueError("Unknown agent: {0}".format(name))
+    raise ValueError(f"Unknown agent: {name}")

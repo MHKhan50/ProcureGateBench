@@ -1,7 +1,14 @@
-import unittest
 import json
+import unittest
 from unittest.mock import patch
-from procuregatebench.agents import (FlatChecklistAgent, GateAwareRuleAgent, OllamaAgent, RiskTriggeredBlockAgent, OLLAMA_OUTPUT_SCHEMA)
+
+from procuregatebench.agents import (
+    OLLAMA_OUTPUT_SCHEMA,
+    FlatChecklistAgent,
+    GateAwareRuleAgent,
+    OllamaAgent,
+    RiskTriggeredBlockAgent,
+)
 from procuregatebench.generator import build_dataset
 
 

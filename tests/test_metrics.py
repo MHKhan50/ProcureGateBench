@@ -1,4 +1,5 @@
 import unittest
+
 from procuregatebench.agents import GateAwareRuleAgent, RiskTriggeredBlockAgent
 from procuregatebench.generator import build_dataset
 from procuregatebench.metrics import compute_metrics

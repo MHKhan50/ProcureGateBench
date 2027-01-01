@@ -19,8 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from procuregatebench.metrics import compute_metrics  # noqa: E402
-from procuregatebench.runner import load_records  # noqa: E402
+from procuregatebench.metrics import compute_metrics
+from procuregatebench.runner import load_records
 
 BASELINES = ["rule", "flat", "risk-only"]
 PROFILES = ["single_bidder", "short_tender_period", "repeat_awards", "restrictive_specification", "compound"]
@@ -89,7 +89,7 @@ def pooled(runs, groups=None):
             for index, group in enumerate(groups):
                 for record in by_group[group]:
                     copy = dict(record)
-                    copy["case"] = dict(record["case"], pair_id="{0}#{1}".format(group, index))
+                    copy["case"] = dict(record["case"], pair_id=f"{group}#{index}")
                     chosen.append(copy)
         per_run.append(compute_metrics(chosen))
     return {key: statistics.mean(m[key] for m in per_run) for key, _, _ in METRICS}, per_run
@@ -179,11 +179,11 @@ def control_accuracy(runs):
 
 
 def fmt(value, pct=True):
-    return "{0:.1f}".format(100 * value) if pct else "{0:.3f}".format(value)
+    return f"{100 * value:.1f}" if pct else f"{value:.3f}"
 
 
 def fmt_ci(point, ci):
-    return "{0} [{1}, {2}]".format(fmt(point), fmt(ci[0]), fmt(ci[1]))
+    return f"{fmt(point)} [{fmt(ci[0])}, {fmt(ci[1])}]"
 
 
 def config_name(summary):
@@ -287,10 +287,9 @@ def main(argv=None):
     # fixed order: smaller model first, full prompt before compact
     order.sort(key=lambda n: (summaries[n]["model"], summaries[n]["prompt_profile"] != "full"))
     if not configs:
-        raise SystemExit("No complete model runs found under {0}/llm".format(outputs))
+        raise SystemExit(f"No complete model runs found under {outputs}/llm")
 
-    print("Bootstrapping {0} draws over 16 hard-gate groups for {1} configurations...".format(
-        args.draws, len(configs)), flush=True)
+    print(f"Bootstrapping {args.draws} draws over 16 hard-gate groups for {len(configs)} configurations...", flush=True)
     samples = bootstrap(configs, args.draws, args.seed)
     points = {name: pooled(configs[name])[0] for name in order}
     cis = {name: {key: interval(samples[name][key]) for key, _, _ in METRICS} for name in order}
@@ -345,8 +344,8 @@ def main(argv=None):
 
     lines = ["# ProcureGateBench results", "",
              "96 synthetic cases (16 hard-gate groups x 6 soft-risk profiles). Model rows are means over repeats; "
-             "brackets are 95% cluster-bootstrap intervals ({0} draws, resampling the 16 hard-gate groups). "
-             "All values are percentages.".format(args.draws), ""]
+             f"brackets are 95% cluster-bootstrap intervals ({args.draws} draws, resampling the 16 hard-gate groups). "
+             "All values are percentages.", ""]
     header = "| Metric | " + " | ".join(BASELINES) + " | " + " | ".join(order) + " |"
     lines += ["## All agents", "", header, "|" + "---|" * (1 + len(BASELINES) + len(order))]
     for key, label, _ in METRICS:
@@ -368,7 +367,7 @@ def main(argv=None):
     lines += ["## Where leaked decisions went", "", "Cases per repeat (all repeats were identical).", ""]
     for n in order:
         moves = results["configs"][n]["leakage_moves"]
-        lines.append("- **{0}:** {1}".format(n, ", ".join("{0} ({1})".format(k, v) for k, v in moves.items()) or "none"))
+        lines.append("- **{0}:** {1}".format(n, ", ".join(f"{k} ({v})" for k, v in moves.items()) or "none"))
     lines += ["", "## Decision accuracy on the no-indicator controls, by required decision", "",
               "| Required decision | " + " | ".join(order) + " |", "|" + "---|" * (1 + len(order))]
     for decision in ["ADVANCE_TO_HUMAN_REVIEW", "EXCLUDE", "HOLD"]:
@@ -395,7 +394,7 @@ def main(argv=None):
     charts = make_charts(out, order, points, profile_rates, profile_ci)
     print("\n".join(lines))
     for path in charts:
-        print("Chart: {0}".format(path))
+        print(f"Chart: {path}")
     print("Wrote {0} and {1}".format(out / "tables.md", out / "results.json"))
 
 
